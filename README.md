@@ -28,6 +28,18 @@ npx serve .
 | `venom/style.css` | Stage, button label, hint, and cursor styling |
 | `venom/script.js` | WebGL2 SDF rendering, tendril physics, and pointer handling |
 
+## Doomsday Button
+
+Liquid metal & arcane emerald variant, in the `dooms-button/` folder.
+
+**Live demo:** https://abin41.github.io/venom-button/dooms-button/
+
+| File | Purpose |
+| --- | --- |
+| `dooms-button/index.html` | Page markup |
+| `dooms-button/style.css` | Stage, button label, hint, and cursor styling |
+| `dooms-button/script.js` | WebGL2 SDF rendering, tendril physics, and pointer handling |
+
 ## Made by Abin Abraham
 
 <p align="center">

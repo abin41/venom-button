@@ -1,0 +1,42 @@
+<!--
+  ╔══════════════════════════════════════╗
+  ║   Doomsday Button                    ║
+  ║   Made by Abin Abraham               ║
+  ║   Signature: 𝒜𝒷𝒾𝓃 𝒜𝒷𝓇𝒶𝒽𝒶𝓂            ║
+  ║   GitHub: github.com/abin41          ║
+  ╚══════════════════════════════════════╝
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doomsday Button — Liquid Metal & Arcane Emerald</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="gl"></canvas>
+  <div class="ambient" id="ambient" aria-hidden="true"></div>
+
+  <button class="venom" id="venom" aria-label="Doomsday Button">
+    <span class="label" id="label">Doomsday</span>
+    <span class="chev" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M5 12h13M13 6l6 6-6 6" stroke="#8ff7c0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+  </button>
+  <p class="hint" aria-hidden="true"><span class="hint-dot"></span><span id="hintText">Move closer — Doom senses you</span></p>
+  <svg id="cursor" viewBox="0 0 22 28" aria-hidden="true">
+    <path d="M3 1.5 L3 22 L8.2 16.8 L11.6 25.4 L15.2 23.9 L11.8 15.6 L19 15.6 Z" fill="#091510" stroke="#7bffbe" stroke-width="1.8" stroke-linejoin="round"/>
+  </svg>
+
+  <footer class="credit" aria-label="Made by Abin Abraham">
+    <span class="credit-name">Abin Abraham</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

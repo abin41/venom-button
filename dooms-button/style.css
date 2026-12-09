@@ -1,0 +1,140 @@
+/*
+  ╔══════════════════════════════════════╗
+  ║   Doomsday Button — Styles           ║
+  ║   Made by Abin Abraham               ║
+  ║   Signature: 𝒜𝒷𝒾𝓃 𝒜𝒷𝓇𝒶𝒽𝒶𝓂            ║
+  ║   GitHub: github.com/abin41          ║
+  ╚══════════════════════════════════════╝
+*/
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      display: grid; place-items: center; overflow: hidden;
+      background:
+        radial-gradient(46% 38% at 50% 48%, rgba(22,190,108,.18) 0%, rgba(12,90,52,.06) 45%, rgba(0,0,0,0) 72%),
+        radial-gradient(125% 100% at 50% 38%, #0e1814 0%, #070d0b 52%, #030605 100%);
+      touch-action: none; -webkit-user-select: none; user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      font-family: "Exo 2", "Segoe UI", system-ui, sans-serif;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none;
+      background-image: radial-gradient(circle, rgba(64,240,152,.22) 1px, transparent 1.5px);
+      background-size: 28px 28px; background-position: center;
+      -webkit-mask-image: radial-gradient(60% 52% at 50% 48%, #000 0%, transparent 76%);
+              mask-image: radial-gradient(60% 52% at 50% 48%, #000 0%, transparent 76%);
+      opacity: .34;
+    }
+    body::after {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 4;
+      background: radial-gradient(115% 88% at 50% 46%, transparent 50%, rgba(0,4,2,.62) 100%);
+    }
+    #gl { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    /* GPU-composited Doomsday arcane emerald aura under-glow */
+    .ambient {
+      position: fixed; left: 50%; top: 50%; z-index: 0; pointer-events: none;
+      width: min(410px, 94vw); height: 126px; border-radius: 50%;
+      background: radial-gradient(50% 50% at 50% 50%,
+        rgba(28,235,132,.34) 0%, rgba(18,165,92,.16) 38%, rgba(10,95,55,.05) 66%, rgba(0,0,0,0) 82%);
+      will-change: transform, opacity;
+      transform: translate3d(-50%, -44px, 0);
+      opacity: .72;
+    }
+    .venom {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: center; gap: 15px;
+      width: min(304px, 86vw); height: 88px; padding: 0 30px;
+      border: none; border-radius: 44px;
+      background: transparent; cursor: pointer; outline: none;
+      will-change: transform;
+    }
+    .venom:focus-visible {
+      box-shadow: 0 0 0 2px #070d0b, 0 0 0 5px #2ef290, 0 0 28px rgba(46,242,144,.45);
+    }
+    .label {
+      display: inline-block; color: #e8f7ef; text-transform: uppercase;
+      font: 800 24px/1 "Exo 2", "Segoe UI", system-ui, sans-serif;
+      letter-spacing: 0.10em; white-space: nowrap;
+      text-shadow: 0 1px 2px rgba(0,0,0,.95), 0 0 18px rgba(46,242,144,.32);
+      pointer-events: none; will-change: transform;
+      transition: letter-spacing .45s cubic-bezier(.22,1,.36,1), text-shadow .35s ease;
+    }
+    body[data-state="grabbed"] .label {
+      letter-spacing: 0.14em;
+      text-shadow: 0 1px 2px rgba(0,0,0,.95), 0 0 24px rgba(46,242,144,.58);
+    }
+    .chev {
+      flex: none; display: grid; place-items: center;
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid rgba(64,242,152,.30); background: rgba(30,220,126,.09);
+      pointer-events: none;
+      transition: transform .45s cubic-bezier(.22,1,.36,1), background .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+    .chev svg { width: 17px; height: 17px; }
+    body[data-state="sensing"] .chev {
+      background: rgba(34,235,136,.16); border-color: rgba(64,242,152,.50); transform: translateX(2px);
+    }
+    body[data-state="grabbed"] .chev {
+      background: rgba(40,245,144,.24); border-color: rgba(110,255,180,.72);
+      box-shadow: 0 0 14px rgba(46,242,144,.42);
+      transform: translateX(4px) rotate(-9deg);
+    }
+    .hint {
+      position: fixed; left: 50%; z-index: 5; pointer-events: none;
+      bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 26px);
+      transform: translateX(-50%);
+      display: flex; align-items: center; gap: 9px;
+      max-width: calc(100vw - 40px); padding: 10px 18px; border-radius: 999px;
+      background: rgba(10,19,15,.72); border: 1px solid rgba(56,238,146,.22);
+      box-shadow: 0 12px 28px -12px rgba(0,0,0,.75), 0 0 18px rgba(24,200,112,.12);
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+      color: #c8e6d6; font-size: 13.5px; font-weight: 700; letter-spacing: .03em;
+      white-space: nowrap;
+    }
+    .hint-dot {
+      flex: none; width: 7px; height: 7px; border-radius: 50%; background: #2ef290;
+      box-shadow: 0 0 8px rgba(46,242,144,.75);
+      transition: transform .3s ease;
+    }
+    body[data-state="sensing"] .hint-dot { animation: hint-pulse 1s ease-in-out infinite; }
+    body[data-state="grabbed"] .hint-dot { transform: scale(1.55); }
+    @keyframes hint-pulse { 50% { transform: scale(1.7); opacity: .45; } }
+    @media (max-width: 420px) {
+      .venom { height: 82px; gap: 12px; padding: 0 24px; }
+      .label { font-size: 21px; }
+      .chev { width: 32px; height: 32px; }
+      .hint { font-size: 12.5px; padding: 9px 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .label, .chev, .hint-dot { transition: none; }
+      body[data-state="sensing"] .hint-dot { animation: none; }
+    }
+    #cursor {
+      position: fixed; left: 0; top: 0; width: 22px; height: 28px;
+      z-index: 6; pointer-events: none; opacity: 0; will-change: transform;
+      transform-origin: 3px 1.5px;
+      filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.4));
+    }
+    #cursor.on { opacity: 1; }
+    @media (pointer: fine) {
+      html.custom-cursor, html.custom-cursor * { cursor: none !important; }
+    }
+    @media (pointer: coarse) { #cursor { display: none; } }
+    html.no-gl .venom {
+      background: radial-gradient(120% 90% at 20% 10%, #1c3a2c, #070d0a 58%);
+      border: 1px solid rgba(46,242,144,.32);
+      box-shadow: 0 14px 32px -10px rgba(0,0,0,.8), 0 0 24px rgba(32,220,126,.22);
+    }
+  
+
+    /* Credit — Abin Abraham */
+    .credit {
+      position: fixed; z-index: 5; pointer-events: none;
+      right: calc(max(env(safe-area-inset-right, 0px), 0px) + 18px);
+      bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 16px);
+      white-space: nowrap;
+    }
+    .credit-name {
+      font-size: 13px; font-weight: 700; letter-spacing: .04em; color: #c9f5dc;
+    }
+
