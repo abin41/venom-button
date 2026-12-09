@@ -2,7 +2,7 @@
 
 A realistic fluid symbiote button built with WebGL2. Move closer and the tendrils sense you, reach out, and grab on — pull away and they stretch, snap one by one, and let go.
 
-**Live demo:** https://abin41.github.io/venom-button/
+**Live demo:** https://abin41.github.io/venom-button/venom/
 
 ## Features
 
@@ -14,7 +14,7 @@ A realistic fluid symbiote button built with WebGL2. Move closer and the tendril
 
 ## Run locally
 
-Open `index.html` in a browser, or serve the folder:
+Open `venom/index.html` in a browser, or serve the folder:
 
 ```bash
 npx serve .
@@ -24,9 +24,9 @@ npx serve .
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Page markup |
-| `style.css` | Stage, button label, hint, and cursor styling |
-| `script.js` | WebGL2 SDF rendering, tendril physics, and pointer handling |
+| `venom/index.html` | Page markup |
+| `venom/style.css` | Stage, button label, hint, and cursor styling |
+| `venom/script.js` | WebGL2 SDF rendering, tendril physics, and pointer handling |
 
 ## Made by Abin Abraham
 
