@@ -77,7 +77,7 @@
     }
     .hint {
       position: fixed; left: 50%; z-index: 5; pointer-events: none;
-      bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 26px);
+      bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 72px);
       transform: translateX(-50%);
       display: flex; align-items: center; gap: 9px;
       max-width: calc(100vw - 40px); padding: 10px 17px; border-radius: 999px;
@@ -111,7 +111,7 @@
       .label { font-size: 20px; }
       .chev { width: 30px; height: 30px; }
       .hint { font-size: 12px; padding: 7px 13px;
-        bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 12px); }
+        bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 58px); }
     }
     @media (max-width: 340px) and (max-height: 430px) {
       .label { font-size: 17px; }
@@ -134,4 +134,54 @@
     html.no-gl .venom {
       background: radial-gradient(120% 90% at 20% 10%, #3a3a3f, #0a0a0c 55%);
       box-shadow: 0 14px 28px -10px rgba(0,0,0,.5);
+    }
+
+    /* Venom credit — Abin Abraham */
+    .credit {
+      position: fixed; left: 50%; z-index: 5; pointer-events: none;
+      bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 14px);
+      transform: translateX(-50%);
+      padding: 10px 26px 11px;
+      background: radial-gradient(120% 160% at 25% 0%, #3d3d46 0%, #101014 45%, #000 100%);
+      border-radius: 58% 42% 55% 45% / 70% 65% 35% 30%;
+      box-shadow: 0 16px 30px -12px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.35);
+      animation: credit-blob 5s ease-in-out infinite;
+      white-space: nowrap;
+    }
+    .credit-name {
+      font-size: 15px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+      background: linear-gradient(100deg, #fff3b0, #f5c542 45%, #e5b842 70%, #fff3b0);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .credit-tendril {
+      position: absolute; bottom: 82%; width: 3px; height: 26px;
+      background: #0a0a0d; border-radius: 999px;
+      transform-origin: 50% 100%;
+      animation: credit-reach 2.8s ease-in-out infinite;
+    }
+    .credit-tendril::after {
+      content: ""; position: absolute; left: 50%; top: -5px;
+      width: 7px; height: 7px; border-radius: 50%; background: #0a0a0d;
+      transform: translateX(-50%);
+    }
+    .credit-tendril.t1 { left: 14%; height: 20px; animation-delay: 0s; }
+    .credit-tendril.t2 { left: 32%; height: 30px; animation-delay: .45s; }
+    .credit-tendril.t3 { left: 50%; height: 24px; animation-delay: .9s; }
+    .credit-tendril.t4 { left: 68%; height: 32px; animation-delay: 1.35s; }
+    .credit-tendril.t5 { left: 86%; height: 19px; animation-delay: 1.8s; }
+    @keyframes credit-reach {
+      0%, 100% { transform: rotate(-9deg) scaleY(.55); }
+      50% { transform: rotate(9deg) scaleY(1.15); }
+    }
+    @keyframes credit-blob {
+      0%, 100% { border-radius: 58% 42% 55% 45% / 70% 65% 35% 30%; }
+      50% { border-radius: 45% 55% 42% 58% / 55% 40% 60% 45%; }
+    }
+    @media (max-height: 430px) {
+      .credit { padding: 7px 20px 8px; }
+      .credit-name { font-size: 13px; }
+      .credit-tendril { height: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .credit, .credit-tendril { animation: none; }
     }
