@@ -31,9 +31,13 @@ npx serve .
 ## Made by Abin Abraham
 
 <p align="center">
-  <img src="signature-banner.svg" alt="Abin Abraham — gold coder signature" width="720" />
+  <img src="signature.svg" alt="Abin Abraham signature" width="260" />
 </p>
 
 <p align="center">
   <a href="https://github.com/abin41">github.com/abin41</a>
 </p>
+
+## License
+
+MIT License — see [LICENSE](LICENSE).
