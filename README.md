@@ -28,6 +28,12 @@ npx serve .
 | `style.css` | Stage, button label, hint, and cursor styling |
 | `script.js` | WebGL2 SDF rendering, tendril physics, and pointer handling |
 
-## Built by
+## Made by Abin Abraham
 
-[Abin Abraham](https://github.com/abin41)
+<p align="center">
+  <img src="signature.svg" alt="Abin Abraham signature" width="280" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/abin41">github.com/abin41</a>
+</p>
