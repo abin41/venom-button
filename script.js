@@ -1,3 +1,19 @@
+/*
+  ╔══════════════════════════════════════════════════════════════════════╗
+  ║   Venom Button — Script                                              ║
+  ║   Made by Abin Abraham                                               ║
+  ╚══════════════════════════════════════════════════════════════════════╝
+
+     _    _     _          _    _                _
+    / \  | |__ (_)_ __    / \  | |__  _ __ __ _| |__   __ _ _ __ ___
+   / _ \ | '_ \| | '_ \  / _ \ | '_ \| '__/ _` | '_ \ / _` | '_ ` _ \
+  / ___ \| |_) | | | | |/ ___ \| |_) | | | (_| | | | | (_| | | | | | |
+ /_/   \_\_.__/|_|_| |_/_/   \_\_.__/|_|  \__,_|_| |_|\__,_|_| |_| |_|
+
+  ✍  Signature : 𝒜𝒷𝒾𝓃 𝒜𝒷𝓇𝒶𝒽𝒶𝓂
+  👤 Author    : Abin Abraham
+  🔗 GitHub    : github.com/abin41
+*/
 // Venom Button — High-FPS Light & Silky Fluid WebGL2 SDF
     const canvas = document.getElementById("gl");
     const btn = document.getElementById("venom");
@@ -1550,3 +1566,5 @@ void main(){
       render();
     }
     requestAnimationFrame(loop);
+
+// ✍ 𝒜𝒷𝒾𝓃 𝒜𝒷𝓇𝒶𝒽𝒶𝓂 — Made by Abin Abraham (github.com/abin41)

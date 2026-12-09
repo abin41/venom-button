@@ -1,3 +1,11 @@
+/*
+  ╔══════════════════════════════════════╗
+  ║   Venom Button — Styles              ║
+  ║   Made by Abin Abraham               ║
+  ║   Signature: 𝒜𝒷𝒾𝓃 𝒜𝒷𝓇𝒶𝒽𝒶𝓂            ║
+  ║   GitHub: github.com/abin41          ║
+  ╚══════════════════════════════════════╝
+*/
 * { margin: 0; padding: 0; box-sizing: border-box; touch-action: none; }
     html, body { height: 100%; height: 100dvh; overscroll-behavior: none; touch-action: none; }
     body {
