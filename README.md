@@ -1,44 +1,66 @@
 # Venom Button
 
-A realistic fluid symbiote button built with WebGL2. Move closer and the tendrils sense you, reach out, and grab on — pull away and they stretch, snap one by one, and let go.
+Two fluid, living buttons built with WebGL2. Move closer and the tendrils sense you, reach out, and grab on — pull away and they stretch, snap one by one, and let go.
 
-**Live demo:** https://abin41.github.io/venom-button/venom/
+| Button | Live demo |
+| --- | --- |
+| 🖤 Venom Button | https://abin41.github.io/venom-button/venom/ |
+| 💚 Doomsday Button | https://abin41.github.io/venom-button/dooms-button/ |
+
+## Venom Button
+
+A realistic fluid symbiote button — glossy wet-black body on a light stage.
+
+## Doomsday Button
+
+A liquid metal & arcane emerald variant — dark stage with a glowing emerald aura.
 
 ## Features
 
-- Glossy wet-black symbiote body with organic edge and moving specular highlights
+- Organic fluid body with moving specular highlights
 - Tendrils that follow your cursor or fingers and connect slowly, one by one
 - Full multi-touch support — several fingers at once, each with its own tendrils
 - Fluid droplets, web membrane, and stretch-and-snap release
 - Optimized to stay smooth: rendering is limited to the button/tendril area, and detail and resolution scale down automatically as more fingers hold on
 
+## Tech
+
+- HTML, CSS, JavaScript
+- WebGL2 SDF rendering with verlet-rope tendril physics
+- No dependencies, no build step
+
 ## Run locally
 
-Open `venom/index.html` in a browser, or serve the folder:
+Open `venom/index.html` or `dooms-button/index.html` in a browser, or serve the repo:
 
 ```bash
 npx serve .
 ```
 
-## Files
+Then visit `/venom/` or `/dooms-button/`.
+
+## Project structure
+
+```text
+venom-button/
+├── venom/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+├── dooms-button/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+├── signature.svg
+├── LICENSE
+└── README.md
+```
 
 | File | Purpose |
 | --- | --- |
-| `venom/index.html` | Page markup |
-| `venom/style.css` | Stage, button label, hint, and cursor styling |
-| `venom/script.js` | WebGL2 SDF rendering, tendril physics, and pointer handling |
-
-## Doomsday Button
-
-Liquid metal & arcane emerald variant, in the `dooms-button/` folder.
-
-**Live demo:** https://abin41.github.io/venom-button/dooms-button/
-
-| File | Purpose |
-| --- | --- |
-| `dooms-button/index.html` | Page markup |
-| `dooms-button/style.css` | Stage, button label, hint, and cursor styling |
-| `dooms-button/script.js` | WebGL2 SDF rendering, tendril physics, and pointer handling |
+| `index.html` | Page markup |
+| `style.css` | Stage, button label, hint, and cursor styling |
+| `script.js` | WebGL2 SDF rendering, tendril physics, and pointer handling |
 
 ## Made by Abin Abraham
 
