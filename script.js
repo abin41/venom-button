@@ -10,8 +10,8 @@
   / ___ \| |_) | | | | |/ ___ \| |_) | | | (_| | | | | (_| | | | | | |
  /_/   \_\_.__/|_|_| |_/_/   \_\_.__/|_|  \__,_|_| |_|\__,_|_| |_| |_|
 
-  ✍  Signature : 𝒜𝒷𝒾𝓃 𝒜𝒷𝓇𝒶𝒽𝒶𝓂
-  👤 Author    : Abin Abraham
+  🟡 GOLD SIGNATURE ✍ 𝒜𝒷𝒾𝓃 𝒜𝒷𝓇𝒶𝒽𝒶𝓂
+  </> const author = "Abin Abraham"; // coder
   🔗 GitHub    : github.com/abin41
 */
 // Venom Button — High-FPS Light & Silky Fluid WebGL2 SDF

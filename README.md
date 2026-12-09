@@ -31,7 +31,7 @@ npx serve .
 ## Made by Abin Abraham
 
 <p align="center">
-  <img src="signature.svg" alt="Abin Abraham signature" width="280" />
+  <img src="signature-banner.svg" alt="Abin Abraham — gold coder signature" width="720" />
 </p>
 
 <p align="center">
