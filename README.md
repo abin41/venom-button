@@ -22,19 +22,19 @@ QUARTZ is a set of 9 smoked optical glass micro-interactions. Liquid glass pills
 
 **[▶ Live showcase — all 9 together](https://abin41.github.io/Button-and-animations/animations/)**
 
-| Component | What it does | Live demo |
-| --- | --- | --- |
-| Notification Stack | One alert pill unfurls into 3 stacked glass cards | [Open](https://abin41.github.io/Button-and-animations/animations/notification-stack/) |
-| Color Pipette | Absorbs a colour droplet into the pill | [Open](https://abin41.github.io/Button-and-animations/animations/color-pipette/) |
-| Focus Hourglass | Focus timer with liquid draining between chambers | [Open](https://abin41.github.io/Button-and-animations/animations/focus-hourglass/) |
-| Liquid Dial | A dial that melts and reforms as you turn it | [Open](https://abin41.github.io/Button-and-animations/animations/liquid-dial/) |
-| Filter Fusion | Filter pills fuse together like liquid | [Open](https://abin41.github.io/Button-and-animations/animations/filter-fusion/) |
-| AI Singularity | AI thinking loader collapsing into a singularity | [Open](https://abin41.github.io/Button-and-animations/animations/ai-singularity/) |
-| MagSafe Charge | Charging pill with a liquid fill | [Open](https://abin41.github.io/Button-and-animations/animations/magsafe-charge/) |
-| Vinyl Sleeve | Record sliding out of its sleeve | [Open](https://abin41.github.io/Button-and-animations/animations/vinyl-sleeve/) |
-| Command Sheet | ⌘K command palette unfurling from a pill | [Open](https://abin41.github.io/Button-and-animations/animations/command-sheet/) |
+| Component | What it does |
+| --- | --- |
+| Notification Stack | One alert pill unfurls into 3 stacked glass cards |
+| Color Pipette | Absorbs a colour droplet into the pill |
+| Focus Hourglass | Focus timer with liquid draining between chambers |
+| Liquid Dial | A dial that melts and reforms as you turn it |
+| Filter Fusion | Filter pills fuse together like liquid |
+| AI Singularity | AI thinking loader collapsing into a singularity |
+| MagSafe Charge | Charging pill with a liquid fill |
+| Vinyl Sleeve | Record sliding out of its sleeve |
+| Command Sheet | ⌘K command palette unfurling from a pill |
 
-Each component also lives in its own folder under `animations/` with a standalone `index.html` (self-contained, works offline) and its component source. The shared engine and module versions are in `animations/components/` — drop a component into any page:
+All 9 components preview together in one self-contained page: `animations/index.html`. Each component's source also lives in its own folder under `animations/`, and the shared engine and module versions are in `animations/components/` — drop a component into any page:
 
 ```html
 <script type="module" src="./animations/components/stack.js"></script>
@@ -60,9 +60,9 @@ Button-and-animations/
 ├── venom/                  # Venom Button (index.html, style.css, script.js)
 ├── dooms-button/           # Doomsday Button (index.html, style.css, script.js)
 ├── animations/             # QUARTZ smoked-glass micro-interactions
-│   ├── index.html          # Showcase — all 9 components
+│   ├── index.html          # Full preview — all 9 components in one HTML file
 │   ├── components/         # Web Component modules + goo-engine.js
-│   ├── notification-stack/ # Each component: standalone index.html + source
+│   ├── notification-stack/ # Each component's source
 │   ├── color-pipette/
 │   ├── focus-hourglass/
 │   ├── liquid-dial/
