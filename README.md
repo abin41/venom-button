@@ -68,7 +68,7 @@ CRYSTAL is a set of 16 interactive liquid glass components (8 tactile + 8 Web UI
 | Orb Input Submit | Web UI | `crystal/input/` |
 | Deploy Confirm | Web UI | `crystal/toast/` |
 
-All 16 preview together in one self-contained page: `crystal/index.html` (audio-reactive hero, backdrop presets, Code & Prompt inspector, Play All). Each component's source lives in its own folder under `crystal/`, with the shared engine in `crystal/lib/liquid-glass.js`, gallery code in `crystal/kit.js` + `crystal/catalog.js`, and the AI prompts in `crystal/PROMPTS.md`. Drop the glass into any page:
+All 16 preview together in one self-contained page: `crystal/index.html` — a simple grid of live, tappable component demos with Play All / Reset. Each component's source lives in its own folder under `crystal/`, with the shared engine in `crystal/lib/liquid-glass.js`, gallery code in `crystal/kit.js` + `crystal/catalog.js`, and the AI prompts in `crystal/PROMPTS.md`. Drop the glass into any page:
 
 ```html
 <script type="module" src="./crystal/lib/liquid-glass.js"></script>
