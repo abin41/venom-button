@@ -26,7 +26,7 @@ import {
 const ROWS = [
   { label: 'Export 60fps Master', shortcut: '⌘E', y: CY - 36 },
   { label: 'Copy SDF Contour',    shortcut: '⌘C', y: CY + 4 },
-  { label: 'Deploy zerowing.in',  shortcut: '⌘↵', y: CY + 44 },
+  { label: 'Deploy abin41',  shortcut: '⌘↵', y: CY + 44 },
 ];
 
 export class PillCmd extends GooStageBase {

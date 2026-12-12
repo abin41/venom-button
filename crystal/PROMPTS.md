@@ -1,6 +1,6 @@
 # CRYSTAL — 16 Real WebGL Liquid Glass Components (AI Prompts)
 
-Live interactive gallery & source: https://zerowing.in/crystal/
+Live interactive gallery & source: https://abin41.github.io/Button-and-animations/crystal/
 
 ## Master Optical System Prompt (Blown-Crystal Zero-Frost Recipe)
 
