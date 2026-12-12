@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Switch — CRYSTAL Liquid Glass</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; background: #08090C; color: #F5F6F8;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  liquid-glass { display: block; width: 100%; height: 100%; position: relative; overflow: hidden; }
+  liquid-glass [glass] {
+    background: transparent; border: none; outline: none;
+    --glass-pull: 0; --glass-depth: 1.08; --glass-dome: 0.22; --glass-ior: 1.48;
+    --glass-chroma: 0.015; --glass-frost: 0; --glass-tint: rgba(0, 0, 0, 0);
+    --glass-shadow: 0.95; --glass-glow: 0; --glass-press: 1.03;
+    user-select: none; -webkit-user-select: none;
+  }
+  .stage { position: absolute; inset: 0; display: grid; place-items: center; }
+.ls-card {
+  width: 344px; height: 92px; border-radius: 34px; padding: 0 22px 0 26px;
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; color: #FFFFFF; --glass-depth: 1.08; --glass-dome: 0.20;
+}
+.ls-copy { display: flex; flex-direction: column; gap: 3px; text-align: left; }
+.ls-title { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; display: inline-flex; align-items: center; gap: 8px; }
+.ls-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.28); transition: background 240ms, box-shadow 240ms; }
+.ls-card.on .ls-dot { background: #34D399; box-shadow: 0 0 10px #34D399; }
+.ls-sub { font-size: 13.5px; color: rgba(255,255,255,0.72); }
+.ls-track {
+  position: relative; width: 78px; height: 46px; border-radius: 23px; flex-shrink: 0;
+  background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.20);
+  transition: background 300ms ease, border-color 300ms ease;
+}
+.ls-card.on .ls-track { background: rgba(16,185,129,0.62); border-color: rgba(110,231,183,0.45); }
+.ls-knob {
+  position: absolute; top: 4px; left: 4px; width: 36px; height: 36px; border-radius: 50%;
+  background: #FFFFFF; box-shadow: 0 4px 14px rgba(0,0,0,0.38);
+  transition: transform 420ms cubic-bezier(.26, 1.38, .42, 1);
+}
+.ls-card.on .ls-knob { transform: translateX(32px); }
+</style>
+<script type="module" src="../lib/liquid-glass.js"></script>
+</head>
+<body>
+<liquid-glass backdrop="../backdrops/velvet.webp" dim="0.28" sheen="0.82">
+  <div class="stage">
+<button class="ls-card on" id="card" glass>
+  <div class="ls-copy">
+    <div class="ls-title"><span class="ls-dot"></span><span>Live Updates</span></div>
+    <div class="ls-sub" id="sub">Lock screen pass · Active</div>
+  </div>
+  <div class="ls-track"><div class="ls-knob"></div></div>
+</button>
+  </div>
+</liquid-glass>
+<script>
+const card = document.getElementById('card');
+const sub = document.getElementById('sub');
+let on = true;
+card.onclick = () => {
+  on = !on;
+  card.classList.toggle('on', on);
+  sub.textContent = on ? 'Lock screen pass · Active' : 'Lock screen pass · Paused';
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AirDrop Beam — CRYSTAL Liquid Glass</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; background: #08090C; color: #F5F6F8;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  liquid-glass { display: block; width: 100%; height: 100%; position: relative; overflow: hidden; }
+  liquid-glass [glass] {
+    background: transparent; border: none; outline: none;
+    --glass-pull: 0; --glass-depth: 1.08; --glass-dome: 0.22; --glass-ior: 1.48;
+    --glass-chroma: 0.015; --glass-frost: 0; --glass-tint: rgba(0, 0, 0, 0);
+    --glass-shadow: 0.95; --glass-glow: 0; --glass-press: 1.03;
+    user-select: none; -webkit-user-select: none;
+  }
+  .stage { position: absolute; inset: 0; display: grid; place-items: center; }
+.g-btn { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; font: 600 16px/1 inherit; color: #FFFFFF; text-shadow: 0 2px 10px rgba(0,0,0,0.35); }
+.ad-pill { position: absolute; left: 50%; top: 58%; width: 204px; height: 64px; border-radius: 32px; transform: translate(-50%,-50%); transition: width 460ms cubic-bezier(.3,1.35,.45,1); }
+.ad-pill.done { width: 220px; --glass-tint: rgba(16,185,129,0.24); }
+.ad-orb {
+  position: absolute; left: 50%; top: 58%; width: 64px; height: 64px; border-radius: 50%;
+  transform: translate(-50%,-50%) scale(0); opacity: 0; pointer-events: none; display: grid; place-items: center;
+  transition: transform 620ms cubic-bezier(.22,1.25,.36,1), opacity 280ms ease;
+  --glass-depth: 1.20; --glass-dome: 0.35; --glass-tint: rgba(56,189,248,0.14);
+}
+.ad-orb.fly { opacity: 1; transform: translate(-50%, calc(-50% - 108px)) scale(1); }
+.ad-orb.land { opacity: 0; transform: translate(-50%,-50%) scale(0); }
+.ad-ring { position: absolute; left: 50%; top: calc(58% - 108px); width: 72px; height: 72px; border-radius: 50%; border: 1.8px solid rgba(255,255,255,0.65); transform: translate(-50%,-50%) scale(0.5); opacity: 0; pointer-events: none; }
+.ad-ring.pulse { animation: adRing 850ms ease-out forwards; }
+@keyframes adRing { 0% { opacity: 0.85; transform: translate(-50%,-50%) scale(0.7); } 100% { opacity: 0; transform: translate(-50%,-50%) scale(2.15); } }
+</style>
+<script type="module" src="../lib/liquid-glass.js"></script>
+</head>
+<body>
+<liquid-glass backdrop="../backdrops/velvet.webp" dim="0.28" sheen="0.82">
+  <div class="stage">
+<div class="ad-ring" id="r1"></div>
+<div class="ad-ring" id="r2"></div>
+<div class="ad-orb" id="orb" glass>
+  <svg width="20" height="24" viewBox="0 0 20 24" fill="none" stroke="#FFFFFF" stroke-width="1.8"><rect x="3" y="2" width="14" height="20" rx="3.5"/><line x1="8" y1="18.5" x2="12" y2="18.5" stroke-linecap="round"/></svg>
+</div>
+<button class="ad-pill g-btn" id="pill" glass>
+  <svg id="ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"><path d="M5 17a9 9 0 1 1 14 0"/><path d="M8.5 14.5a5 5 0 1 1 7 0"/><circle cx="12" cy="15" r="1.6" fill="#38BDF8" stroke="none"/></svg>
+  <span id="lbl">AirDrop</span>
+</button>
+  </div>
+</liquid-glass>
+<script>
+const pill = document.getElementById('pill'), orb = document.getElementById('orb');
+const r1 = document.getElementById('r1'), r2 = document.getElementById('r2');
+const lbl = document.getElementById('lbl'), ico = document.getElementById('ico');
+let state = 'idle';
+
+function reset() {
+  state = 'idle'; pill.classList.remove('done'); orb.className = 'ad-orb';
+  r1.classList.remove('pulse'); r2.classList.remove('pulse'); lbl.textContent = 'AirDrop';
+  ico.innerHTML = '<path d="M5 17a9 9 0 1 1 14 0"/><path d="M8.5 14.5a5 5 0 1 1 7 0"/><circle cx="12" cy="15" r="1.6" fill="#38BDF8" stroke="none"/>';
+}
+pill.onclick = () => {
+  if (state === 'busy') return;
+  if (state === 'done') { reset(); return; }
+  state = 'busy'; lbl.textContent = 'Beaming…'; orb.classList.add('fly');
+  setTimeout(() => r1.classList.add('pulse'), 360);
+  setTimeout(() => r2.classList.add('pulse'), 560);
+  setTimeout(() => { orb.classList.remove('fly'); orb.classList.add('land'); }, 1150);
+  setTimeout(() => {
+    state = 'done'; pill.classList.add('done'); lbl.textContent = 'Delivered';
+    ico.innerHTML = '<path d="M5 13l4 4L19 7" stroke="#ECFDF5" stroke-width="2.3"/>';
+  }, 1480);
+};
+</script>
+</body>
+</html>

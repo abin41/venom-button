@@ -1,6 +1,6 @@
 # Button and Animations
 
-Living buttons and smoked-glass micro-animations, built with plain HTML, CSS and JavaScript. No dependencies, no build step — open any folder's `index.html` and it runs.
+Living buttons, smoked-glass micro-animations and real WebGL liquid glass components, built with plain HTML, CSS and JavaScript. No dependencies, no build step — open any folder's `index.html` and it runs.
 
 ## Buttons
 
@@ -43,6 +43,43 @@ All 9 components preview together in one self-contained page: `animations/index.
 
 Click a pill to trigger it, or call `play()` / `reset()` on the element. Set `--stage-bg` to match your page background.
 
+## Crystal — Real WebGL Liquid Glass
+
+CRYSTAL is a set of 16 interactive liquid glass components (8 tactile + 8 Web UI) rendered with real WebGL Snell ray-traced refraction through the `<liquid-glass>` element — zero CSS `backdrop-filter: blur()`, crystal-clear interiors at 60 FPS.
+
+**[▶ Live showcase — all 16 together](https://abin41.github.io/Button-and-animations/crystal/)**
+
+| Component | Type | Folder |
+| --- | --- | --- |
+| Optical Loupe | Tactile | `crystal/loupe/` |
+| Live Switch | Tactile | `crystal/liveswitch/` |
+| AirDrop Beam | Tactile | `crystal/airdrop/` |
+| Vault Tumbler | Tactile | `crystal/vault/` |
+| Liquid Compass | Tactile | `crystal/compass/` |
+| Cloud Drop | Tactile | `crystal/upload/` |
+| Radial Orbit | Tactile | `crystal/radial/` |
+| Elastic Rewind | Tactile | `crystal/undo/` |
+| Magnetic Dock Nav | Web UI | `crystal/navbar/` |
+| Liquid Select | Web UI | `crystal/dropdown/` |
+| Range Scrubber | Web UI | `crystal/slider/` |
+| Rolling Stepper | Web UI | `crystal/stepper/` |
+| Glass Spotlight | Web UI | `crystal/spotlight/` |
+| Card Stack | Web UI | `crystal/stack/` |
+| Orb Input Submit | Web UI | `crystal/input/` |
+| Deploy Confirm | Web UI | `crystal/toast/` |
+
+All 16 preview together in one self-contained page: `crystal/index.html` (audio-reactive hero, backdrop presets, Code & Prompt inspector, Play All). Each component's source lives in its own folder under `crystal/`, with the shared engine in `crystal/lib/liquid-glass.js`, gallery code in `crystal/kit.js` + `crystal/catalog.js`, and the AI prompts in `crystal/PROMPTS.md`. Drop the glass into any page:
+
+```html
+<script type="module" src="./crystal/lib/liquid-glass.js"></script>
+<liquid-glass backdrop="./backdrops/velvet.webp" dim="0.28" sheen="0.82">
+  <button glass>Glass</button>
+</liquid-glass>
+```
+
+Tune each surface with `--glass-*` tokens (`--glass-dome`, `--glass-ior`, `--glass-frost`, `--glass-chroma`, …). Keep `--glass-frost: 0` for crystal clarity.
+
+
 ## Run locally
 
 Open any `index.html` in a browser, or serve the repo:
@@ -51,7 +88,7 @@ Open any `index.html` in a browser, or serve the repo:
 npx serve .
 ```
 
-Then visit `/venom/`, `/dooms-button/` or `/animations/`.
+Then visit `/venom/`, `/dooms-button/`, `/animations/` or `/crystal/`.
 
 ## Project structure
 
@@ -71,6 +108,16 @@ Button-and-animations/
 │   ├── magsafe-charge/
 │   ├── vinyl-sleeve/
 │   └── command-sheet/
+├── crystal/                # CRYSTAL real WebGL liquid glass components
+│   ├── index.html          # Full preview — all 16 components in one HTML file
+│   ├── lib/liquid-glass.js # <liquid-glass> WebGL refraction engine
+│   ├── kit.js              # Gallery + interactions
+│   ├── catalog.js          # Component code/prompt catalog
+│   ├── PROMPTS.md          # Master optical prompt + 16 AI prompts
+│   ├── loupe/              # Each component's source (16 folders)
+│   ├── liveswitch/  airdrop/  vault/  compass/  upload/
+│   ├── radial/  undo/  navbar/  dropdown/  slider/
+│   └── stepper/  spotlight/  stack/  input/  toast/
 ├── signature.svg
 ├── LICENSE
 └── README.md

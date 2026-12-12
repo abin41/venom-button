@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vault Tumbler — CRYSTAL Liquid Glass</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; background: #08090C; color: #F5F6F8;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  liquid-glass { display: block; width: 100%; height: 100%; position: relative; overflow: hidden; }
+  liquid-glass [glass] {
+    background: transparent; border: none; outline: none;
+    --glass-pull: 0; --glass-depth: 1.08; --glass-dome: 0.22; --glass-ior: 1.48;
+    --glass-chroma: 0.015; --glass-frost: 0; --glass-tint: rgba(0, 0, 0, 0);
+    --glass-shadow: 0.95; --glass-glow: 0; --glass-press: 1.03;
+    user-select: none; -webkit-user-select: none;
+  }
+  .stage { position: absolute; inset: 0; display: grid; place-items: center; }
+.g-btn { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; font: 600 16px/1 inherit; color: #FFFFFF; }
+.vt-wrap { position: relative; width: 340px; height: 110px; display: flex; align-items: center; justify-content: center; }
+.vt-main { position: absolute; width: 224px; height: 64px; border-radius: 32px; transition: width 460ms cubic-bezier(.3,1.28,.45,1), height 460ms cubic-bezier(.3,1.28,.45,1), border-radius 460ms ease; }
+.vt-main.split { width: 86px; height: 86px; border-radius: 43px; }
+.vt-main.open { width: 210px; height: 64px; border-radius: 32px; --glass-tint: rgba(16,185,129,0.24); }
+.vt-wing { position: absolute; width: 82px; height: 56px; border-radius: 28px; opacity: 0; transform: translateX(0) scale(0); pointer-events: none; transition: transform 520ms cubic-bezier(.25,1.32,.42,1), opacity 260ms ease; --glass-tint: rgba(251,191,36,0.14); }
+.vt-wing.l.show { opacity: 1; transform: translateX(-100px) scale(1); }
+.vt-wing.r.show { opacity: 1; transform: translateX(100px) scale(1); }
+.vt-rotor { transition: transform 420ms cubic-bezier(.3,1.35,.45,1); }
+</style>
+<script type="module" src="../lib/liquid-glass.js"></script>
+</head>
+<body>
+<liquid-glass backdrop="../backdrops/velvet.webp" dim="0.28" sheen="0.82">
+  <div class="stage">
+<div class="vt-wrap">
+  <div class="vt-wing l" id="wl" glass></div>
+  <div class="vt-wing r" id="wr" glass></div>
+  <button class="vt-main g-btn" id="main" glass>
+    <span id="idle" style="display:inline-flex;align-items:center;gap:10px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <span>Unlock Vault</span>
+    </span>
+    <svg class="vt-rotor" id="rot" style="display:none" width="44" height="44" viewBox="-22 -22 44 44">
+      <circle cx="0" cy="0" r="18" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="1.4"/>
+      <circle id="p0" cx="0" cy="-12" r="2.8" fill="rgba(255,255,255,0.45)"/>
+      <circle id="p1" cx="10.4" cy="6" r="2.8" fill="rgba(255,255,255,0.45)"/>
+      <circle id="p2" cx="-10.4" cy="6" r="2.8" fill="rgba(255,255,255,0.45)"/>
+      <line x1="0" y1="-8" x2="0" y2="-2" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <span id="open" style="display:none;align-items:center;gap:10px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ECFDF5" stroke-width="2.1" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 7.6-1.5"/></svg>
+      <span>Unlocked</span>
+    </span>
+  </button>
+</div>
+  </div>
+</liquid-glass>
+<script>
+const main = document.getElementById('main'), wl = document.getElementById('wl'), wr = document.getElementById('wr');
+const idle = document.getElementById('idle'), rot = document.getElementById('rot'), open = document.getElementById('open');
+const pins = [document.getElementById('p0'), document.getElementById('p1'), document.getElementById('p2')];
+let state = 'idle';
+
+function reset() {
+  state = 'idle'; main.className = 'vt-main g-btn';
+  wl.classList.remove('show'); wr.classList.remove('show');
+  idle.style.display = 'inline-flex'; rot.style.display = 'none'; open.style.display = 'none';
+  rot.style.transform = 'rotate(0deg)';
+  pins.forEach((p) => p.setAttribute('fill', 'rgba(255,255,255,0.45)'));
+}
+main.onclick = () => {
+  if (state === 'busy') return;
+  if (state === 'open') { reset(); return; }
+  state = 'busy'; idle.style.display = 'none'; rot.style.display = 'block';
+  main.classList.add('split'); wl.classList.add('show'); wr.classList.add('show');
+  setTimeout(() => { rot.style.transform = 'rotate(120deg)'; pins[0].setAttribute('fill', '#FBBF24'); }, 280);
+  setTimeout(() => { rot.style.transform = 'rotate(240deg)'; pins[1].setAttribute('fill', '#FBBF24'); }, 720);
+  setTimeout(() => { rot.style.transform = 'rotate(360deg)'; pins[2].setAttribute('fill', '#34D399'); }, 1160);
+  setTimeout(() => {
+    wl.classList.remove('show'); wr.classList.remove('show');
+    main.classList.remove('split'); main.classList.add('open');
+    rot.style.display = 'none'; open.style.display = 'inline-flex'; state = 'open';
+  }, 1580);
+};
+</script>
+</body>
+</html>

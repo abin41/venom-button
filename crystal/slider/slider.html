@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Range Scrubber — CRYSTAL Liquid Glass</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; background: #08090C; color: #F5F6F8;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  liquid-glass { display: block; width: 100%; height: 100%; position: relative; overflow: hidden; }
+  liquid-glass [glass] {
+    background: transparent; border: none; outline: none;
+    --glass-pull: 0; --glass-depth: 1.08; --glass-dome: 0.22; --glass-ior: 1.48;
+    --glass-chroma: 0.015; --glass-frost: 0; --glass-tint: rgba(0, 0, 0, 0);
+    --glass-shadow: 0.95; --glass-glow: 0; --glass-press: 1.03;
+    user-select: none; -webkit-user-select: none;
+  }
+  .stage { position: absolute; inset: 0; display: grid; place-items: center; }
+.sl-wrap { position: relative; width: 320px; height: 140px; display: flex; align-items: center; justify-content: center; }
+.sl-track { position: relative; width: 300px; height: 26px; border-radius: 13px; cursor: grab; --glass-depth: 1.05; --glass-dome: 0.20; }
+.sl-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 52%; border-radius: 13px; background: linear-gradient(90deg, rgba(56,189,248,0.52), rgba(129,140,248,0.64)); pointer-events: none; }
+.sl-thumb { position: absolute; top: 50%; left: 52%; width: 48px; height: 48px; border-radius: 50%; transform: translate(-50%,-50%); pointer-events: none; --glass-depth: 1.24; --glass-dome: 0.40; --glass-frost: 0; }
+.sl-tip { position: absolute; top: 8px; left: 52%; width: 74px; height: 40px; border-radius: 20px; transform: translate(-50%,10px) scale(0); opacity: 0; pointer-events: none; display: grid; place-items: center; font-family: ui-monospace, monospace; font-size: 13.5px; font-weight: 600; color: #FFFFFF; transition: opacity 200ms, transform 260ms cubic-bezier(.28,1.35,.42,1); --glass-depth: 1.12; --glass-dome: 0.25; }
+.sl-wrap.active .sl-tip { opacity: 1; transform: translate(-50%, 0) scale(1); }
+</style>
+<script type="module" src="../lib/liquid-glass.js"></script>
+</head>
+<body>
+<liquid-glass backdrop="../backdrops/velvet.webp" dim="0.28" sheen="0.82">
+  <div class="stage">
+<div class="sl-wrap" id="wrap">
+  <div class="sl-tip" id="tip" glass>52%</div>
+  <div class="sl-track" id="track" glass>
+    <div class="sl-fill" id="fill"></div>
+    <div class="sl-thumb" id="thumb" glass></div>
+  </div>
+</div>
+  </div>
+</liquid-glass>
+<script>
+const wrap = document.getElementById('wrap'), track = document.getElementById('track');
+const fill = document.getElementById('fill'), thumb = document.getElementById('thumb'), tip = document.getElementById('tip');
+let dragging = false;
+
+function render(v) {
+  const val = Math.max(0.05, Math.min(0.95, v));
+  const pct = Math.round(((val - 0.05) / 0.90) * 100);
+  const css = `${(val * 100).toFixed(1)}%`;
+  fill.style.width = css; thumb.style.left = css; tip.style.left = css;
+  tip.textContent = `${pct}%`;
+}
+const fromEvt = (e) => { const r = track.getBoundingClientRect(); render((e.clientX - r.left) / r.width); };
+track.addEventListener('pointerdown', (e) => { dragging = true; wrap.classList.add('active'); track.setPointerCapture(e.pointerId); fromEvt(e); });
+track.addEventListener('pointermove', (e) => { if (dragging) fromEvt(e); });
+track.addEventListener('pointerup', () => { dragging = false; wrap.classList.remove('active'); });
+render(0.52);
+</script>
+</body>
+</html>

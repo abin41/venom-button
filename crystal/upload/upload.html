@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Drop — CRYSTAL Liquid Glass</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; background: #08090C; color: #F5F6F8;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  liquid-glass { display: block; width: 100%; height: 100%; position: relative; overflow: hidden; }
+  liquid-glass [glass] {
+    background: transparent; border: none; outline: none;
+    --glass-pull: 0; --glass-depth: 1.08; --glass-dome: 0.22; --glass-ior: 1.48;
+    --glass-chroma: 0.015; --glass-frost: 0; --glass-tint: rgba(0, 0, 0, 0);
+    --glass-shadow: 0.95; --glass-glow: 0; --glass-press: 1.03;
+    user-select: none; -webkit-user-select: none;
+  }
+  .stage { position: absolute; inset: 0; display: grid; place-items: center; }
+.g-btn { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; font: 600 16px/1 inherit; color: #FFFFFF; }
+.up-box { position: absolute; left: 50%; top: 58%; width: 218px; height: 66px; border-radius: 33px; transform: translate(-50%,-50%); overflow: hidden; transition: width 460ms cubic-bezier(.3,1.3,.45,1), height 460ms cubic-bezier(.3,1.3,.45,1), border-radius 460ms ease; }
+.up-box.fill-mode { width: 236px; height: 84px; border-radius: 36px; }
+.up-box.done { width: 240px; height: 64px; border-radius: 32px; --glass-tint: rgba(14,165,233,0.24); }
+.up-wave { position: absolute; left: 0; right: 0; bottom: 0; height: 0%; background: linear-gradient(180deg, rgba(56,189,248,0.46) 0%, rgba(2,132,199,0.64) 100%); transition: height 950ms cubic-bezier(.25,.9,.35,1), opacity 300ms ease; pointer-events: none; }
+.up-tile { position: absolute; left: 50%; top: calc(58% - 102px); width: 54px; height: 64px; border-radius: 16px; transform: translate(-50%,-50%) scale(0); opacity: 0; pointer-events: none; display: grid; place-items: center; transition: transform 520ms cubic-bezier(.45,.05,.55,.95), opacity 220ms ease; --glass-depth: 1.15; --glass-dome: 0.30; --glass-tint: rgba(56,189,248,0.16); }
+.up-tile.show { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+.up-tile.drop { opacity: 0; transform: translate(-50%, calc(-50% + 96px)) scale(0); }
+</style>
+<script type="module" src="../lib/liquid-glass.js"></script>
+</head>
+<body>
+<liquid-glass backdrop="../backdrops/velvet.webp" dim="0.28" sheen="0.82">
+  <div class="stage">
+<div class="up-tile" id="tile" glass>
+  <svg width="20" height="24" viewBox="0 0 20 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"><path d="M3 2h9l5 5v15H3z"/></svg>
+</div>
+<button class="up-box g-btn" id="box" glass>
+  <div class="up-wave" id="wave"></div>
+  <span id="txt" style="position:relative;z-index:2;display:inline-flex;align-items:center;gap:10px;">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-5 5l5-5 5 5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+    <span>Upload</span>
+  </span>
+</button>
+  </div>
+</liquid-glass>
+<script>
+const box = document.getElementById('box'), wave = document.getElementById('wave');
+const tile = document.getElementById('tile'), txt = document.getElementById('txt');
+let state = 'idle';
+
+function reset() {
+  state = 'idle'; box.className = 'up-box g-btn'; tile.className = 'up-tile';
+  wave.style.height = '0%'; wave.style.opacity = '1';
+  txt.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.1" stroke-linecap="round"><path d="M12 16V4m-5 5l5-5 5 5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Upload</span>';
+}
+box.onclick = () => {
+  if (state === 'busy') return;
+  if (state === 'done') { reset(); return; }
+  state = 'busy'; tile.classList.add('show');
+  setTimeout(() => { tile.classList.remove('show'); tile.classList.add('drop'); box.classList.add('fill-mode'); txt.textContent = 'Syncing…'; }, 240);
+  setTimeout(() => { wave.style.height = '100%'; }, 460);
+  setTimeout(() => {
+    state = 'done'; box.classList.remove('fill-mode'); box.classList.add('done');
+    wave.style.opacity = '0';
+    txt.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E0F2FE" stroke-width="2.3" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg><span>Synced · 4.2 MB</span>';
+  }, 1520);
+};
+</script>
+</body>
+</html>

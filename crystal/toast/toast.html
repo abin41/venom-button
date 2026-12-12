@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deploy Confirm — CRYSTAL Liquid Glass</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; background: #08090C; color: #F5F6F8;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  liquid-glass { display: block; width: 100%; height: 100%; position: relative; overflow: hidden; }
+  liquid-glass [glass] {
+    background: transparent; border: none; outline: none;
+    --glass-pull: 0; --glass-depth: 1.08; --glass-dome: 0.22; --glass-ior: 1.48;
+    --glass-chroma: 0.015; --glass-frost: 0; --glass-tint: rgba(0, 0, 0, 0);
+    --glass-shadow: 0.95; --glass-glow: 0; --glass-press: 1.03;
+    user-select: none; -webkit-user-select: none;
+  }
+  .stage { position: absolute; inset: 0; display: grid; place-items: center; }
+.g-btn { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; font: 600 16px/1 inherit; color: #FFFFFF; }
+.dp-wrap { position: relative; width: 320px; height: 80px; display: flex; align-items: center; justify-content: center; gap: 14px; }
+.dp-idle { position: absolute; width: 212px; height: 64px; border-radius: 32px; transition: transform 360ms cubic-bezier(.3,1.25,.45,1), opacity 220ms ease; }
+.dp-idle.hide { opacity: 0; transform: scale(0); pointer-events: none; }
+.dp-half { width: 142px; height: 62px; border-radius: 31px; opacity: 0; transform: scale(0); pointer-events: none; transition: transform 440ms cubic-bezier(.28,1.32,.42,1), opacity 220ms ease; }
+.dp-half.confirm { --glass-tint: rgba(16,185,129,0.26); }
+.dp-wrap.confirm .dp-half { opacity: 1; transform: scale(1); pointer-events: auto; }
+.dp-live { position: absolute; width: 204px; height: 64px; border-radius: 32px; opacity: 0; transform: scale(0); pointer-events: none; transition: transform 440ms cubic-bezier(.28,1.32,.42,1), opacity 240ms ease; --glass-tint: rgba(16,185,129,0.26); }
+.dp-wrap.live .dp-live { opacity: 1; transform: scale(1); pointer-events: auto; }
+</style>
+<script type="module" src="../lib/liquid-glass.js"></script>
+</head>
+<body>
+<liquid-glass backdrop="../backdrops/velvet.webp" dim="0.28" sheen="0.82">
+  <div class="stage">
+<div class="dp-wrap" id="wrap">
+  <button class="dp-idle g-btn" id="idle" glass>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5m-6 6l6-6 6 6"/></svg>
+    <span>Deploy v2.4</span>
+  </button>
+  <button class="dp-half g-btn" id="cancel" glass>Cancel</button>
+  <button class="dp-half confirm g-btn" id="confirm" glass>Confirm</button>
+  <button class="dp-live g-btn" id="live" glass>
+    <span style="width:9px;height:9px;border-radius:50%;background:#34D399;box-shadow:0 0 10px #34D399;"></span>
+    <span>Live · 28ms</span>
+  </button>
+</div>
+  </div>
+</liquid-glass>
+<script>
+const wrap = document.getElementById('wrap'), idle = document.getElementById('idle');
+const reset = () => { wrap.className = 'dp-wrap'; idle.classList.remove('hide'); };
+idle.onclick = () => { idle.classList.add('hide'); wrap.classList.add('confirm'); };
+document.getElementById('cancel').onclick = reset;
+document.getElementById('confirm').onclick = () => { wrap.classList.remove('confirm'); wrap.classList.add('live'); };
+document.getElementById('live').onclick = reset;
+</script>
+</body>
+</html>

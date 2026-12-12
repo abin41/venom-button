@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radial Orbit — CRYSTAL Liquid Glass</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; background: #08090C; color: #F5F6F8;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  liquid-glass { display: block; width: 100%; height: 100%; position: relative; overflow: hidden; }
+  liquid-glass [glass] {
+    background: transparent; border: none; outline: none;
+    --glass-pull: 0; --glass-depth: 1.08; --glass-dome: 0.22; --glass-ior: 1.48;
+    --glass-chroma: 0.015; --glass-frost: 0; --glass-tint: rgba(0, 0, 0, 0);
+    --glass-shadow: 0.95; --glass-glow: 0; --glass-press: 1.03;
+    user-select: none; -webkit-user-select: none;
+  }
+  .stage { position: absolute; inset: 0; display: grid; place-items: center; }
+.ro-wrap { position: relative; width: 280px; height: 280px; display: grid; place-items: center; }
+.ro-hub { position: relative; z-index: 3; width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #FFFFFF; --glass-depth: 1.20; --glass-dome: 0.34; }
+.ro-hub svg { transition: transform 420ms cubic-bezier(.25,1.35,.42,1); }
+.ro-wrap.open .ro-hub svg { transform: rotate(45deg); }
+.ro-sat { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; border-radius: 50%; margin: -28px 0 0 -28px; display: grid; place-items: center; cursor: pointer; color: #FFFFFF; opacity: 0; pointer-events: none; transform: translate(0,0) scale(0); transition: transform 500ms cubic-bezier(.24,1.36,.4,1), opacity 220ms ease; --glass-depth: 1.18; --glass-dome: 0.34; }
+.ro-wrap.open .ro-sat { opacity: 1; pointer-events: auto; }
+.ro-wrap.open .ro-sat.s0 { transform: translate(0, -92px) scale(1); transition-delay: 0ms; }
+.ro-wrap.open .ro-sat.s1 { transform: translate(92px, 0) scale(1); transition-delay: 45ms; }
+.ro-wrap.open .ro-sat.s2 { transform: translate(0, 92px) scale(1); transition-delay: 90ms; }
+.ro-wrap.open .ro-sat.s3 { transform: translate(-92px, 0) scale(1); transition-delay: 135ms; }
+.ro-sat.picked { --glass-tint: rgba(56,189,248,0.28); }
+.ro-tag { position: absolute; bottom: -16px; left: 50%; transform: translateX(-50%); font-family: ui-monospace, monospace; font-size: 11px; color: rgba(255,255,255,0.65); letter-spacing: 0.06em; text-transform: uppercase; pointer-events: none; white-space: nowrap; }
+</style>
+<script type="module" src="../lib/liquid-glass.js"></script>
+</head>
+<body>
+<liquid-glass backdrop="../backdrops/velvet.webp" dim="0.28" sheen="0.82">
+  <div class="stage">
+<div class="ro-wrap" id="wrap">
+  <button class="ro-sat s0" data-name="Camera" glass aria-label="Camera"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+  <button class="ro-sat s1" data-name="Voice" glass aria-label="Voice"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0m-7 7v4"/></svg></button>
+  <button class="ro-sat s2" data-name="Pin" glass aria-label="Pin"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></button>
+  <button class="ro-sat s3" data-name="Spark" glass aria-label="Spark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z"/></svg></button>
+  <button class="ro-hub" id="hub" glass aria-label="Toggle Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  <div class="ro-tag" id="tag">Tap to expand</div>
+</div>
+  </div>
+</liquid-glass>
+<script>
+const wrap = document.getElementById('wrap'), hub = document.getElementById('hub'), tag = document.getElementById('tag');
+const sats = Array.from(document.querySelectorAll('.ro-sat'));
+hub.onclick = () => {
+  const open = wrap.classList.toggle('open');
+  tag.textContent = open ? 'Choose action' : 'Tap to expand';
+};
+sats.forEach((s) => {
+  s.onclick = () => {
+    sats.forEach((b) => b.classList.remove('picked'));
+    s.classList.add('picked');
+    tag.textContent = `${s.dataset.name} selected`;
+    setTimeout(() => { wrap.classList.remove('open'); s.classList.remove('picked'); }, 620);
+  };
+});
+</script>
+</body>
+</html>

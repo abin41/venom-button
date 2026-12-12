@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elastic Rewind — CRYSTAL Liquid Glass</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; background: #08090C; color: #F5F6F8;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  liquid-glass { display: block; width: 100%; height: 100%; position: relative; overflow: hidden; }
+  liquid-glass [glass] {
+    background: transparent; border: none; outline: none;
+    --glass-pull: 0; --glass-depth: 1.08; --glass-dome: 0.22; --glass-ior: 1.48;
+    --glass-chroma: 0.015; --glass-frost: 0; --glass-tint: rgba(0, 0, 0, 0);
+    --glass-shadow: 0.95; --glass-glow: 0; --glass-press: 1.03;
+    user-select: none; -webkit-user-select: none;
+  }
+  .stage { position: absolute; inset: 0; display: grid; place-items: center; }
+.g-btn { cursor: pointer; font: 600 15px/1 inherit; border: none; background: transparent; }
+.un-bar { position: relative; width: 298px; height: 64px; border-radius: 32px; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; transition: width 460ms cubic-bezier(.3,1.32,.45,1); color: #FFFFFF; }
+.un-bar.done { width: 208px; justify-content: center; --glass-tint: rgba(139,92,246,0.26); }
+.un-orb { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; border-radius: 50%; margin: -20px 0 0 -20px; pointer-events: none; opacity: 0; transform: translate(92px,0) scale(0); --glass-depth: 1.25; --glass-dome: 0.42; --glass-tint: rgba(167,139,250,0.26); }
+</style>
+<script type="module" src="../lib/liquid-glass.js"></script>
+</head>
+<body>
+<liquid-glass backdrop="../backdrops/velvet.webp" dim="0.28" sheen="0.82">
+  <div class="stage">
+<div class="un-orb" id="orb" glass></div>
+<div class="un-bar" id="bar" glass>
+  <span id="left" style="display:inline-flex;align-items:center;gap:10px;font-size:15px;color:rgba(255,255,255,0.84);">
+    <svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2.2"/><circle id="arc" cx="12" cy="12" r="9" fill="none" stroke="#FB7185" stroke-width="2.2" stroke-dasharray="56.5" stroke-dashoffset="20" stroke-linecap="round" transform="rotate(-90 12 12)"/></svg>
+    <span>Item deleted</span>
+  </span>
+  <button class="g-btn" id="btn" style="color:#DDD6FE;padding:6px 10px;">Undo</button>
+</div>
+  </div>
+</liquid-glass>
+<script>
+const bar = document.getElementById('bar'), orb = document.getElementById('orb');
+const left = document.getElementById('left'), btn = document.getElementById('btn'), arc = document.getElementById('arc');
+let state = 'idle';
+
+function reset() {
+  state = 'idle'; bar.classList.remove('done');
+  orb.style.opacity = '0'; orb.style.transform = 'translate(92px,0) scale(0)';
+  left.style.display = 'inline-flex'; btn.textContent = 'Undo'; btn.style.color = '#DDD6FE';
+  arc.setAttribute('stroke-dashoffset', '20');
+}
+btn.onclick = () => {
+  if (state === 'busy') return;
+  if (state === 'done') { reset(); return; }
+  state = 'busy'; const t0 = performance.now();
+  const anim = (now) => {
+    const p = Math.min(1, (now - t0) / 760);
+    const e = p < 0.5 ? 4*p*p*p : 1 - Math.pow(-2*p + 2, 3) / 2;
+    const s = Math.sin(p * Math.PI);
+    orb.style.opacity = String(s);
+    orb.style.transform = `translate(${(104 - e*212).toFixed(1)}px, ${(-Math.sin(e*Math.PI)*74).toFixed(1)}px) scale(${Math.max(0,s).toFixed(3)})`;
+    arc.setAttribute('stroke-dashoffset', (20 * (1 - e)).toFixed(1));
+    if (p < 1) requestAnimationFrame(anim);
+    else { bar.classList.add('done'); left.style.display = 'none'; btn.textContent = '↺ Restored'; btn.style.color = '#FFFFFF'; state = 'done'; }
+  };
+  requestAnimationFrame(anim);
+};
+</script>
+</body>
+</html>

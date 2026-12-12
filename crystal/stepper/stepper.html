@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rolling Stepper — CRYSTAL Liquid Glass</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; background: #08090C; color: #F5F6F8;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  liquid-glass { display: block; width: 100%; height: 100%; position: relative; overflow: hidden; }
+  liquid-glass [glass] {
+    background: transparent; border: none; outline: none;
+    --glass-pull: 0; --glass-depth: 1.08; --glass-dome: 0.22; --glass-ior: 1.48;
+    --glass-chroma: 0.015; --glass-frost: 0; --glass-tint: rgba(0, 0, 0, 0);
+    --glass-shadow: 0.95; --glass-glow: 0; --glass-press: 1.03;
+    user-select: none; -webkit-user-select: none;
+  }
+  .stage { position: absolute; inset: 0; display: grid; place-items: center; }
+.st-pill { width: 248px; height: 70px; border-radius: 35px; padding: 0 10px; display: flex; align-items: center; justify-content: space-between; --glass-depth: 1.08; --glass-dome: 0.22; }
+.st-btn { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #FFFFFF; transition: transform 140ms ease; --glass-depth: 1.16; --glass-dome: 0.30; }
+.st-btn:active { transform: scale(0.92); }
+.st-num-wrap { height: 36px; overflow: hidden; display: grid; place-items: center; min-width: 74px; }
+.st-num { font-family: ui-monospace, monospace; font-size: 26px; font-weight: 700; color: #FFFFFF; letter-spacing: -0.02em; }
+</style>
+<script type="module" src="../lib/liquid-glass.js"></script>
+</head>
+<body>
+<liquid-glass backdrop="../backdrops/velvet.webp" dim="0.28" sheen="0.82">
+  <div class="stage">
+<div class="st-pill" glass>
+  <button class="st-btn" id="dec" glass aria-label="Decrease">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="12" x2="18" y2="12"/></svg>
+  </button>
+  <div class="st-num-wrap"><span class="st-num" id="num">04</span></div>
+  <button class="st-btn" id="inc" glass aria-label="Increase">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="6" x2="12" y2="18"/><line x1="6" y1="12" x2="18" y2="12"/></svg>
+  </button>
+</div>
+  </div>
+</liquid-glass>
+<script>
+const dec = document.getElementById('dec'), inc = document.getElementById('inc'), num = document.getElementById('num');
+let val = 4;
+function setVal(next, dir) {
+  val = Math.max(1, Math.min(99, next));
+  num.style.transition = 'none';
+  num.style.transform = `translateY(${dir * 16}px)`;
+  num.style.opacity = '0';
+  num.textContent = String(val).padStart(2, '0');
+  requestAnimationFrame(() => {
+    num.style.transition = 'transform 220ms cubic-bezier(.25, 1.3, .4, 1), opacity 160ms ease';
+    num.style.transform = 'translateY(0)'; num.style.opacity = '1';
+  });
+}
+dec.onclick = () => setVal(val - 1, -1);
+inc.onclick = () => setVal(val + 1, 1);
+</script>
+</body>
+</html>
