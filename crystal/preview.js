@@ -181,6 +181,8 @@ const SPECS = [
         if (state === 'busy') return;
         if (state === 'done') { reset(); timers.push(setTimeout(play, 180)); return; }
         state = 'busy'; clickSfx(880);
+        r1.classList.remove('pulse'); r2.classList.remove('pulse');
+        void r1.offsetWidth; // restart ring animation cleanly on replay
         lbl.textContent = 'Beaming…'; orb.classList.add('fly');
         timers.push(setTimeout(() => { r1.classList.add('pulse'); clickSfx(1080, 0.02); }, 360));
         timers.push(setTimeout(() => r2.classList.add('pulse'), 560));
@@ -884,6 +886,7 @@ function mountGlass(item) {
 function unmountGlass(item) {
   item.wantMount = false;
   if (!item.lg) return;
+  try { item.ctrl.reset(); } catch (e) { /* detached reset is best-effort */ }
   item.inner.remove();
   item.lg.remove();
   item.lg = null;

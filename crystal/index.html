@@ -76,11 +76,12 @@
   .ad-orb {
     position: absolute; left: 50%; top: 58%; width: 64px; height: 64px; border-radius: 50%;
     transform: translate(-50%, -50%) scale(0); opacity: 0; pointer-events: none;
+    visibility: hidden;
     display: grid; place-items: center; color: #FFFFFF;
-    transition: transform 620ms cubic-bezier(.22, 1.25, .36, 1), opacity 280ms ease;
+    transition: transform 620ms cubic-bezier(.22, 1.25, .36, 1), opacity 280ms ease, visibility 0s linear 620ms;
     --glass-depth: 1.20; --glass-dome: 0.35; --glass-tint: rgba(56, 189, 248, 0.14);
   }
-  .ad-orb.fly { opacity: 1; transform: translate(-50%, calc(-50% - 108px)) scale(1); }
+  .ad-orb.fly { opacity: 1; visibility: visible; transition-delay: 0s; transform: translate(-50%, calc(-50% - 108px)) scale(1); }
   .ad-orb.land { opacity: 0; transform: translate(-50%, -50%) scale(0); }
   .ad-ring {
     position: absolute; left: 50%; top: calc(58% - 108px); width: 72px; height: 72px; border-radius: 50%;
