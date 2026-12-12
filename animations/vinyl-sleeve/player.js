@@ -1,3 +1,8 @@
+/*
+  Made by Abin Abraham
+  Signature: 𝒜𝒷𝒾𝓃 𝒜𝒷𝓇𝒶𝒽𝒶𝓂
+  github.com/abin41
+*/
 // 8. Vinyl Sleeve — Spinning Circular Frosted Glass Vinyl Disc Sliding Out of Left Liquid Sleeve
 // Clicking smoothly slides a spinning iridescent glass vinyl record halfway out of the left edge
 // via smin while live mini equalizer bars pulse inside the right obsidian music chamber!

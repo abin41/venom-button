@@ -1,3 +1,8 @@
+/*
+  Made by Abin Abraham
+  Signature: 𝒜𝒷𝒾𝓃 𝒜𝒷𝓇𝒶𝒽𝒶𝓂
+  github.com/abin41
+*/
 // 9. Command Sheet (Climax #9) — Tactile ⌘K Glass Keycap Blooming in 2D Into Multi-Row Command Palette
 // Starts as a compact ⌘K obsidian glass keycap -> depresses with a cyan prism flash ->
 // blooms smoothly in BOTH width and height (sdRoundBox) into a 3-row glass Command Sheet with gliding selector!

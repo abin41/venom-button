@@ -1,3 +1,8 @@
+/*
+  Made by Abin Abraham
+  Signature: 𝒜𝒷𝒾𝓃 𝒜𝒷𝓇𝒶𝒽𝒶𝓂
+  github.com/abin41
+*/
 // 2. Color Pipette — Orbiting Pigment Droplet Flying Into Glass Bar & Flooding Chromatic Wave
 // Pick a floating pigment droplet -> it arcs magnetically into the smoked glass swatch bar ->
 // smin opens a liquid splash crater on impact and floods the optical glass interior with the chosen tint!

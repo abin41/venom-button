@@ -1,3 +1,8 @@
+/*
+  Made by Abin Abraham
+  Signature: 𝒜𝒷𝒾𝓃 𝒜𝒷𝓇𝒶𝒽𝒶𝓂
+  github.com/abin41
+*/
 // 3. Focus Hourglass — Twin Vertical Smoked-Glass Chambers Draining Amber Light Through Pinched Waist
 // Clicking morphs a Focus pill into twin vertical optical chambers joined by a narrow SDF neck ->
 // luminous amber fluid drains top-to-bottom with glowing droplet pulses -> settles into Focus · 25m!

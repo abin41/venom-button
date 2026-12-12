@@ -1,5 +1,11 @@
 # Button and Animations
 
+**Made by Abin Abraham** · 𝒜𝒷𝒾𝓃 𝒜𝒷𝓇𝒶𝒽𝒶𝓂 · [github.com/abin41](https://github.com/abin41)
+
+<p align="center">
+  <img src="signature.svg" alt="Abin Abraham signature" width="220" />
+</p>
+
 Living buttons, smoked-glass micro-animations and real WebGL liquid glass components, built with plain HTML, CSS and JavaScript. No dependencies, no build step — open any folder's `index.html` and it runs.
 
 ## Buttons

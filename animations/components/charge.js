@@ -1,3 +1,8 @@
+/*
+  Made by Abin Abraham
+  Signature: 𝒜𝒷𝒾𝓃 𝒜𝒷𝓇𝒶𝒽𝒶𝓂
+  github.com/abin41
+*/
 // 7. MagSafe Charge — Floating Magnetic Charger Puck Snapping Into 18% Ruby Cell -> Surging Emerald 100%
 // Separate floating circular charger orb snaps magnetically into the left terminal via smin ->
 // liquid shockwave flash turns low ruby 18% into a rising emerald caustic wave up to 100%!

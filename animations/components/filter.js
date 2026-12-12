@@ -1,3 +1,8 @@
+/*
+  Made by Abin Abraham
+  Signature: 𝒜𝒷𝒾𝓃 𝒜𝒷𝓇𝒶𝒽𝒶𝓂
+  github.com/abin41
+*/
 // 5. Filter Fusion — Loose Smoked-Glass Filter Chips Pulling Magnetically Together Into 1 Fused Cluster
 // Three separate chips ('All', '3D', 'Shaders') -> tapping '3D' and 'Shaders' pulls them magnetically
 // inward while surging smin until both chips physically fuse into one glowing indigo-cyan lens!

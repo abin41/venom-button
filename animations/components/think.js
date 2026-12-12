@@ -1,3 +1,8 @@
+/*
+  Made by Abin Abraham
+  Signature: 𝒜𝒷𝒾𝓃 𝒜𝒷𝓇𝒶𝒽𝒶𝓂
+  github.com/abin41
+*/
 // 6. AI Singularity — 3 Liquid-Glass Orbs Orbiting in Figure-8 smin Plasma Dance -> Response Capsule
 // Clicking fractures an 'Ask AI' glass orb into 3 cyan-violet spheres orbiting and continuously
 // melting through each other via smin -> coalesces cleanly into a wide 'Done · 3 steps' capsule!

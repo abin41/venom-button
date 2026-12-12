@@ -1,3 +1,8 @@
+/*
+  Made by Abin Abraham
+  Signature: 𝒜𝒷𝒾𝓃 𝒜𝒷𝓇𝒶𝒽𝒶𝓂
+  github.com/abin41
+*/
 // Shared 60 FPS Smoked Optical Glass & Caustics SDF Engine (Vol. 3 · Double-Resolution GRID_STEP=2)
 // True 2D Signed-Distance-Field (C2 cubic smooth-min) + high-density sub-pixel Marching Squares contour tracer.
 // Renders multi-layered physical smoked glass: ambient shadow, dense smoked interior, top skylight crown,

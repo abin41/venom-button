@@ -1,3 +1,8 @@
+/*
+  Made by Abin Abraham
+  Signature: 𝒜𝒷𝒾𝓃 𝒜𝒷𝓇𝒶𝒽𝒶𝓂
+  github.com/abin41
+*/
 // 4. Liquid Dial — 360° Circular Smoked-Glass Rotary Thermostat Knob + Orbiting Magnetic SDF Bead
 // Dragging around the circular glass dial orbits a glowing cyan->amber satellite bead around the outer rim,
 // magnetically pulling the smoked-glass silhouette outward toward your finger as temperature climbs!

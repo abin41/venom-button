@@ -1,3 +1,8 @@
+/*
+  Made by Abin Abraham
+  Signature: 𝒜𝒷𝒾𝓃 𝒜𝒷𝓇𝒶𝒽𝒶𝓂
+  github.com/abin41
+*/
 // CRYSTAL — 16 Real WebGL Ray-Traced <liquid-glass> Components (8 Tactile + 8 Web UI)
 import { MASTER_PROMPT, CATALOG } from './catalog.js';
 

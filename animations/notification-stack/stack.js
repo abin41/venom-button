@@ -1,3 +1,8 @@
+/*
+  Made by Abin Abraham
+  Signature: 𝒜𝒷𝒾𝓃 𝒜𝒷𝓇𝒶𝒽𝒶𝓂
+  github.com/abin41
+*/
 // 1. Notification Stack — Vertical Accordion Unfurl (1 Alert Pill -> 3 Stacked Smoked-Glass Cards)
 // Clicking unspools 3 floating optical cards vertically downward with viscous liquid glass bridges,
 // then vacuums cleanly back into an emerald 'All caught up' confirmation capsule!
