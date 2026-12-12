@@ -2570,6 +2570,36 @@ class PillCmd extends GooStageBase {
 
 customElements.define('pill-cmd', PillCmd);
 
+
+const ITEMS = [
+  ['pill-stack',  'Notification Stack', 'stack.js'],
+  ['pill-color',  'Color Pipette',      'color.js'],
+  ['pill-timer',  'Focus Hourglass',    'timer.js'],
+  ['pill-dial',   'Liquid Dial',        'dial.js'],
+  ['pill-filter', 'Filter Fusion',      'filter.js'],
+  ['pill-think',  'AI Singularity',     'think.js'],
+  ['pill-charge', 'MagSafe Charge',     'charge.js'],
+  ['pill-player', 'Vinyl Sleeve',       'player.js'],
+  ['pill-cmd',    'Command Sheet',      'cmd.js'],
+];
+const grid = document.getElementById('grid');
+const els = [];
+for (const [tag, title, file] of ITEMS) {
+  const cell = document.createElement('div');
+  cell.className = 'cell';
+  const view = document.createElement('div');
+  view.className = 'view';
+  const el = document.createElement(tag);
+  view.appendChild(el);
+  els.push(el);
+  const meta = document.createElement('div');
+  meta.className = 'meta';
+  meta.innerHTML = title + '<span>' + file + '</span>';
+  cell.append(view, meta);
+  grid.appendChild(cell);
+}
+document.getElementById('playAll').onclick = () => els.forEach((e, i) => setTimeout(() => e.play(), i * 160));
+document.getElementById('resetAll').onclick = () => els.forEach((e) => e.reset());
 </script>
 </body>
 </html>
