@@ -329,8 +329,8 @@
     button { transition:none; }
   }
 
-  /* Lag-free: skip rendering offscreen cells */
-  .grid .cell { content-visibility:auto; contain-intrinsic-size:auto 360px; }
+  /* NOTE: content-visibility:auto removed — it interfered with
+     IntersectionObserver sizing and left visible cells unmounted. */
   .ph { position:absolute; inset:0; display:grid; place-items:center; z-index:1;
     color:rgba(255,255,255,.92); font-size:15px; font-weight:650; letter-spacing:-.01em;
     text-shadow:0 2px 14px rgba(0,0,0,.45); pointer-events:none; }

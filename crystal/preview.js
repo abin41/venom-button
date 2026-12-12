@@ -846,18 +846,29 @@ function ensureLib() {
   if (!libPromise) libPromise = import('./lib/liquid-glass.js').catch(() => { libPromise = null; });
   return libPromise;
 }
-const MAX_MOUNTED = 5;
+// Cap simultaneous WebGL stages. Desktop shows 2 columns, so more cells are
+// on/near screen at once — a phone-sized cap there evicted VISIBLE cells,
+// and since they never left the observer zone they never re-mounted.
+const MAX_MOUNTED = innerWidth >= 900 ? 10 : 5;
+function distFromViewport(item) {
+  const r = item.view.getBoundingClientRect();
+  if (r.bottom > 0 && r.top < innerHeight) return 0; // visible
+  return r.top >= innerHeight ? r.top - innerHeight : -r.bottom;
+}
 function mountGlass(item) {
   if (item.lg) return Promise.resolve();
   return ensureLib().then(() => {
     if (item.lg || !item.wantMount) return;
-    // Cap simultaneous WebGL stages: unmount the mounted cell farthest from screen centre.
+    // Evict only cells well away from the viewport (>400px). If everything
+    // mounted is visible/near, exceed the cap instead of blanking a cell
+    // the user is looking at.
     const mounted = items.filter((i) => i.lg && i !== item);
     if (mounted.length >= MAX_MOUNTED) {
-      const mid = innerHeight / 2;
-      mounted.sort((a, b) => Math.abs(b.view.getBoundingClientRect().top + 150 - mid) -
-                              Math.abs(a.view.getBoundingClientRect().top + 150 - mid));
-      unmountGlass(mounted[0]);
+      const evictable = mounted
+        .map((i) => ({ i, d: distFromViewport(i) }))
+        .filter((x) => x.d > 400)
+        .sort((a, b) => b.d - a.d);
+      if (evictable.length) unmountGlass(evictable[0].i);
     }
     const lg = document.createElement('liquid-glass');
   lg.setAttribute('backdrop', 'aurora');
@@ -915,6 +926,29 @@ const poolObserver = new IntersectionObserver((entries) => {
   }
 }, { rootMargin: '350px 0px' });
 items.forEach((item) => poolObserver.observe(item.view));
+
+// Mount first-screen cells immediately, without waiting on observer timing.
+items.slice(0, innerWidth >= 900 ? 6 : 3).forEach((item) => {
+  item.wantMount = true;
+  mountGlass(item);
+});
+
+// Safety sweep: any cell in/near the viewport that is somehow unmounted
+// (evicted, observer race) gets mounted. Runs on scroll, rAF-throttled.
+let sweepQueued = false;
+function sweepMounts() {
+  sweepQueued = false;
+  for (const item of items) {
+    if (!item.lg && distFromViewport(item) < 350) {
+      item.wantMount = true;
+      mountGlass(item);
+    }
+  }
+}
+addEventListener('scroll', () => {
+  if (!sweepQueued) { sweepQueued = true; requestAnimationFrame(sweepMounts); }
+}, { passive: true });
+addEventListener('resize', sweepMounts);
 
 document.getElementById('playAll').onclick = () => {
   // Play in small batches so at most MAX_MOUNTED WebGL stages run at once.
